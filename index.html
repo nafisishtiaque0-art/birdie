@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakhi Random Love Games</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI',sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+color:white;
+text-align:center;
+}
+
+header{
+padding:40px;
+font-size:40px;
+font-weight:bold;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter: blur(10px);
+padding:30px;
+border-radius:20px;
+margin-top:30px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+margin:10px;
+font-size:18px;
+cursor:pointer;
+background:white;
+color:#ff4b7d;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hidden{
+display:none;
+}
+
+.progress{
+height:10px;
+background:white;
+border-radius:20px;
+margin-top:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:#ff4b7d;
+}
+
+#score{
+font-size:20px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Pakhi Random Love Games 🎮
+</header>
+
+<div class="container">
+
+<div class="card" id="startScreen">
+
+<h2>Random Surprise for Pakhi</h2>
+
+<p>
+Pakhi clicked the surprise button...  
+Now Pakhi must play Junior's love games 😄
+</p>
+
+<button onclick="startGame()">Start Playing</button>
+
+</div>
+
+
+<div class="card hidden" id="gameScreen">
+
+<h2 id="question"></h2>
+
+<div id="answers"></div>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div id="score"></div>
+
+</div>
+
+
+<div class="card hidden" id="finalScreen">
+
+<h2>Game Finished 🎉</h2>
+
+<p id="finalMessage"></p>
+
+</div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+{
+q:"Who is the most beautiful?",
+a:["Moon 🌙","Pakhi 🕊"],
+correct:1
+},
+
+{
+q:"Who lives inside Junior's heart?",
+a:["Whole world","Pakhi"],
+correct:1
+},
+
+{
+q:"Who makes Junior happiest?",
+a:["Friends","Pakhi"],
+correct:1
+},
+
+{
+q:"Which notification is Junior's favorite?",
+a:["Instagram","Message from Pakhi"],
+correct:1
+},
+
+{
+q:"If Pakhi is angry what should Junior do?",
+a:["Say sorry","Hug Pakhi","Both"],
+correct:2
+},
+
+{
+q:"Pakhi smile vs whole world happiness?",
+a:["Whole world","Pakhi smile"],
+correct:1
+},
+
+{
+q:"Who is Junior's favorite person?",
+a:["Everyone","Pakhi"],
+correct:1
+},
+
+{
+q:"Will Pakhi be Senior forever?",
+a:["YES","YES","YES"],
+correct:0
+},
+
+{
+q:"How many times Junior thinks about Pakhi daily?",
+a:["10","100","1000"],
+correct:2
+},
+
+{
+q:"Who is more special?",
+a:["Stars","Pakhi"],
+correct:1
+}
+
+];
+
+let current=0;
+let score=0;
+
+function startGame(){
+
+document.getElementById("startScreen").classList.add("hidden");
+document.getElementById("gameScreen").classList.remove("hidden");
+
+showQuestion();
+
+}
+
+function showQuestion(){
+
+let q=questions[current];
+
+document.getElementById("question").innerText=q.q;
+
+let answersHTML="";
+
+q.a.forEach((ans,index)=>{
+
+answersHTML+=`<button onclick="selectAnswer(${index})">${ans}</button>`;
+
+});
+
+document.getElementById("answers").innerHTML=answersHTML;
+
+updateProgress();
+
+}
+
+function selectAnswer(i){
+
+let q=questions[current];
+
+if(i===q.correct){
+score++;
+}
+
+current++;
+
+if(current<questions.length){
+showQuestion();
+}else{
+finishGame();
+}
+
+}
+
+function updateProgress(){
+
+let percent=(current/questions.length)*100;
+
+document.getElementById("progress").style.width=percent+"%";
+
+document.getElementById("score").innerText="Love Score: "+score+"/"+questions.length;
+
+}
+
+function finishGame(){
+
+document.getElementById("gameScreen").classList.add("hidden");
+document.getElementById("finalScreen").classList.remove("hidden");
+
+let msg="Pakhi completed all the games. Junior always knew Pakhi is the most special person.";
+
+document.getElementById("finalMessage").innerText=msg;
+
+}
+
+</script>
+
+</body>
+</html>
